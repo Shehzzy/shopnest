@@ -10,7 +10,9 @@ function UserMenu() {
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
   const { pathname } = useLocation();
-  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
   useEffect(() => {
     if (!open) return;
     const close = (e) => !ref.current?.contains(e.target) && setOpen(false);
@@ -66,7 +68,9 @@ export default function StoreLayout() {
   const { pathname, search } = useLocation();
   const [q, setQ] = useState(new URLSearchParams(search).get('q') || '');
   const [mobile, setMobile] = useState(false);
-  useEffect(() => setMobile(false), [pathname]);
+  useEffect(() => {
+    setMobile(false);
+  }, [pathname]);
 
   const submit = (e) => {
     e.preventDefault();
